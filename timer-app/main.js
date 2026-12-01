@@ -1,14 +1,14 @@
 // Gold Candle Timers — Electron main process.
-// Small frameless transparent always-on-top widget (Size S: 250x84 strip
-// inside a 280x114 window so the glow has room), pinned to the right side
-// of the screen.  Settings mode grows the window downward.
+// Compact frameless transparent always-on-top widget (222x70 strip
+// inside a 246x94 window), pinned to the right side of the screen.
+// Settings mode grows the window downward.
 
 const { app, BrowserWindow, ipcMain, screen } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
-const BASE_W = 280;
-const BASE_H = 114;
+const BASE_W = 246;
+const BASE_H = 94;
 const SETTINGS_H = 356;
 const MARGIN = 10;
 

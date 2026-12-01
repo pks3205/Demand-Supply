@@ -44,9 +44,22 @@ test('parseTimeInput wraps across midnight', () => {
   assert.equal(L.parseTimeInput('23:40:00', local), -1800);
 });
 
-test('parseTimeInput rejects garbage', () => {
-  assert.equal(L.parseTimeInput('hello', Date.now()), null);
-  assert.equal(L.parseTimeInput('', Date.now()), null);
+test('parseTimeInput rejects garbage and out-of-range times', () => {
+  const now = Date.now();
+  assert.equal(L.parseTimeInput('hello', now), null);
+  assert.equal(L.parseTimeInput('', now), null);
+  assert.equal(L.parseTimeInput('25:00:00', now), null);
+  assert.equal(L.parseTimeInput('12:60:00', now), null);
+  assert.equal(L.parseTimeInput('12:00:61', now), null);
+});
+
+test('minute countdown transitions only at the real minute boundary', () => {
+  const minute = 60000;
+  const boundary = HOUR * 100000;
+  assert.equal(L.computeAll(boundary - 1, 0)[0].label, '0:01');
+  assert.equal(L.computeAll(boundary, 0)[0].label, '1:00');
+  assert.equal(L.computeAll(boundary + 1000, 0)[0].label, '0:59');
+  assert.equal(L.remainingMs(boundary + minute, 60), 60000);
 });
 
 test('fmt pads seconds only', () => {

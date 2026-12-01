@@ -56,20 +56,24 @@
     } catch (e) {}
   }
 
-  var prev = {};
+  var prevBoundary = {};
   function tick() {
     var now = Date.now();
+    var chartNow = L.serverNowMs(now, cfg.offsetSec);
     L.computeAll(now, cfg.offsetSec).forEach(function (r) {
       var ring = rings[r.key];
       if (ring.dig.textContent !== r.label) ring.dig.textContent = r.label;
       ring.fgc.style.strokeDashoffset = (C * (1 - r.progress)).toFixed(2);
-      if (prev[r.key] !== undefined && r.remainingMs > prev[r.key] + 500) {
-        // candle just closed -> flash the ring
+      // Compare actual chart-clock candle IDs rather than a remaining-time
+      // jump threshold: this flashes once on the exact boundary even if a
+      // render tick is delayed, and avoids false positives from jitter.
+      var boundary = Math.floor(chartNow / (r.sec * 1000));
+      if (prevBoundary[r.key] !== undefined && boundary > prevBoundary[r.key]) {
         ring.el.classList.add('flash');
         setTimeout(function () { ring.el.classList.remove('flash'); }, 800);
         if (cfg.beep) beep();
       }
-      prev[r.key] = r.remainingMs;
+      prevBoundary[r.key] = boundary;
     });
     clkLocal.textContent = L.fmtClock(now);
     clkServer.textContent = L.fmtClock(L.serverNowMs(now, cfg.offsetSec));

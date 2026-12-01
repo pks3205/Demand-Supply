@@ -50,20 +50,20 @@ test('main.js creates the always-on-top transparent widget window', async () => 
   assert.equal(w.opts.frame, false);
   assert.equal(w.opts.alwaysOnTop, true);
   assert.equal(w.opts.webPreferences.backgroundThrottling, false);
-  assert.equal(w.opts.width, 280);
-  assert.equal(w.opts.height, 114);
+  assert.equal(w.opts.width, 246);
+  assert.equal(w.opts.height, 94);
   assert.ok(w.loaded.endsWith(path.join('renderer', 'index.html')));
   // pinned to right edge of 1920x1080 work area
-  assert.equal(w.opts.x, 1920 - 280 - 10);
+  assert.equal(w.opts.x, 1920 - 246 - 10);
 });
 
 test('set-mode IPC grows/shrinks the window, keeping right edge', async () => {
   const w = state.windows[0];
   state.ipcOn['set-mode'](null, 'settings');
-  assert.deepEqual(w.size, [280, 356]);
-  assert.equal(w.pos[0], 1630);
+  assert.deepEqual(w.size, [246, 356]);
+  assert.equal(w.pos[0], 1664);
   state.ipcOn['set-mode'](null, 'widget');
-  assert.deepEqual(w.size, [280, 114]);
+  assert.deepEqual(w.size, [246, 94]);
 });
 
 test('set-config IPC stores offset and get-config returns it', async () => {

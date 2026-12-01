@@ -71,8 +71,12 @@
   function parseTimeInput(str, localMs) {
     var m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(String(str || '').trim());
     if (!m) return null;
+    var hh = +m[1];
+    var mm = +m[2];
+    var ss = m[3] !== undefined ? +m[3] : 0;
+    if (hh > 23 || mm > 59 || ss > 59) return null;
     var target = new Date(localMs);
-    target.setHours(+m[1], +m[2], m[3] !== undefined ? +m[3] : 0, 0);
+    target.setHours(hh, mm, ss, 0);
     var diff = Math.round((target.getTime() - localMs) / 1000);
     if (diff > 12 * 3600) diff -= 24 * 3600;
     if (diff < -12 * 3600) diff += 24 * 3600;
