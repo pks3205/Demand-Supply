@@ -1,6 +1,6 @@
 {
   "name": "gold-candle-timers",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "1M / 5M / 1H candle-close countdown widget — always on top, synced to broker (gold chart) time",
   "main": "main.js",
   "scripts": {

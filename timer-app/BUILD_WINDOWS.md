@@ -28,14 +28,15 @@ npm run dist
 
 | File | Kya hai |
 |---|---|
-| `Gold Candle Timers Setup 1.0.0.exe` | Installer (one-click) |
-| `Gold Candle Timers 1.0.0.exe` | **Portable** — bina install, double-click se chalta hai |
+| `Gold Candle Timers Setup 1.1.0.exe` | Installer (one-click) |
+| `Gold Candle Timers 1.1.0.exe` | **Portable** — bina install, double-click se chalta hai |
 
 > Bina .exe banaye try karna ho: `npm install` ke baad `npm start`.
 
 ## 3) Istemal
 
 - Window **hamesha sabke upar** rehti hai, right side me khulti hai.
+- Compact widget ab **222 × 70 px** hai (pehle 250 × 84 px); rings 48 px ke hain.
 - Strip ko **pakad kar drag** karo — kahin bhi rakh lo.
 - 📌 **pin** par click = always-on-top on/off.
 - Widget par **hover** karo → upar-daaye ⚙ dikhega → **sync panel** khulta hai.
